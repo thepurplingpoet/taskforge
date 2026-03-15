@@ -1,14 +1,18 @@
 # TaskForge
 
-A local-first, zero-dependency task manager that runs entirely from a single HTML file. No accounts, no servers, no internet required. Your data lives inside the file itself — open it in any browser, on any machine, and your tasks are right there.
+A zero-dependency, privacy-first task manager with XP, streaks, and full customization. No accounts, no servers, no tracking. Your data stays on your device.
+
+**Use it now:** [thepurplingpoet.github.io/taskforge](https://thepurplingpoet.github.io/taskforge/)
+
+**Or download the single HTML file** (`taskforge.html`) and run it completely offline — no internet needed, ever.
 
 ---
 
 ## Table of Contents
 
-1. [Philosophy](#philosophy)
+1. [Two Ways to Use TaskForge](#two-ways-to-use-taskforge)
 2. [Getting Started](#getting-started)
-3. [Installing as a PWA](#installing-as-a-pwa)
+3. [Installing as an App](#installing-as-an-app)
 4. [Interface Overview](#interface-overview)
 5. [Adding Tasks](#adding-tasks)
 6. [Managing Tasks](#managing-tasks)
@@ -20,77 +24,98 @@ A local-first, zero-dependency task manager that runs entirely from a single HTM
 12. [Settings and Customization](#settings-and-customization)
 13. [Themes](#themes)
 14. [Tags](#tags)
-15. [Saving Your Data](#saving-your-data)
+15. [How Your Data Is Saved](#how-your-data-is-saved)
 16. [Data Import and Export](#data-import-and-export)
 17. [Keyboard Shortcuts](#keyboard-shortcuts)
 18. [Drag-and-Drop Reorder](#drag-and-drop-reorder)
 19. [Use Cases](#use-cases)
-20. [Technical Details](#technical-details)
-21. [Troubleshooting](#troubleshooting)
+20. [Privacy and Data Isolation](#privacy-and-data-isolation)
+21. [Self-Hosting / Deploying Your Own Instance](#self-hosting)
+22. [Technical Details](#technical-details)
+23. [Troubleshooting](#troubleshooting)
+24. [License](#license)
 
 ---
 
-## Philosophy
+## Two Ways to Use TaskForge
 
-TaskForge is built on a simple idea: **a file that carries its own state**. There is no database, no cloud sync, no localStorage. The HTML file contains both the application code and your data. When you save, TaskForge rewrites itself — it reads its own source, replaces the data line with your current state, and downloads a new copy. Open that new copy tomorrow and everything is exactly as you left it.
+TaskForge is available in two forms. Both have identical features. Choose whichever fits your workflow.
 
-This means:
+### Option A: Hosted PWA (recommended for mobile)
 
-- It works offline, always.
-- It works on any OS, any browser, any device.
-- Your data never leaves your machine unless you choose to share the file.
-- There is zero setup — just open the file.
+Visit [thepurplingpoet.github.io/taskforge](https://thepurplingpoet.github.io/taskforge/) in any browser. Your data autosaves to your browser's localStorage on every change — close the tab, come back tomorrow, everything is there. You can install it as a standalone app on your phone or desktop for a native-app experience (see [Installing as an App](#installing-as-an-app)).
+
+**Best for:** Phone users, people who want install-and-forget simplicity, anyone who doesn't want to manage files.
+
+### Option B: Standalone HTML File (complete offline experience)
+
+Download `taskforge.html` and open it directly in any browser. This version uses a self-modifying save mechanism — when you click 💾 or press `Ctrl+S`, the app reads its own source code, embeds your current data into it, and downloads a new copy. Open that new copy next time and your tasks are baked right into the file.
+
+No internet. No localStorage. No dependencies. Just a file that carries its own state.
+
+**Best for:** Privacy maximalists, offline-first users, people who want a portable file they can put on a USB stick or share directly.
+
+### Feature Comparison
+
+| | Hosted PWA | Standalone HTML |
+|---|---|---|
+| Works offline | ✅ (after first load) | ✅ (always) |
+| Autosaves | ✅ (localStorage) | ❌ (manual save to file) |
+| Installable as app | ✅ (PWA install prompt) | ⚠️ (Chrome shortcut only) |
+| Portable across devices | Via Export JSON | Copy the file |
+| Works without internet ever | ❌ (needs first load) | ✅ |
+| Zero browser storage used | ❌ (uses localStorage) | ✅ |
+| Data survives clearing browser data | ❌ | ✅ (it's in the file) |
 
 ---
 
 ## Getting Started
 
-1. **Download** the `taskforge.html` file.
-2. **Open** it in any modern browser (Chrome, Firefox, Safari, Edge).
-3. **Start adding tasks** using the input bar at the bottom of the screen.
-4. When you're done, press the **💾 save button** (or `Ctrl+S` / `Cmd+S`) to download an updated copy with your data baked in.
-5. **Next time**, open the saved copy — not the original — to continue where you left off.
+### Hosted Version
 
-> **Important:** Always open the most recently saved copy of the file. The original download has no data in it. Each save produces a new file with your current tasks and settings embedded.
+1. Visit [thepurplingpoet.github.io/taskforge](https://thepurplingpoet.github.io/taskforge/).
+2. Start adding tasks using the input bar at the bottom.
+3. That's it. Your data autosaves.
+
+### Standalone HTML Version
+
+1. Download `taskforge.html` from this repository.
+2. Open it in any modern browser (Chrome, Firefox, Safari, Edge).
+3. Start adding tasks.
+4. Press **💾** or `Ctrl+S` / `Cmd+S` to save. A new file downloads with your data embedded.
+5. Next time, open the **saved copy** — not the original.
+
+> **Important (standalone only):** Always open the most recently saved copy. The original download starts with zero tasks. Each save produces a new file containing everything.
 
 ---
 
-## Installing as a PWA
+## Installing as an App
 
-TaskForge includes a web app manifest and service worker so you can install it as a standalone app on your desktop or phone.
+The hosted version can be installed as a standalone app that looks and feels native.
 
-**The catch:** PWA installation requires the file to be served over HTTP, not opened directly as a `file://` URL. Here's how to do it:
+### Android (Chrome)
 
-### Method 1: Local HTTP Server (recommended)
+1. Visit [thepurplingpoet.github.io/taskforge](https://thepurplingpoet.github.io/taskforge/).
+2. Tap the three-dot menu → **"Install app"** or **"Add to Home screen."**
+3. TaskForge appears on your home screen with its own icon.
 
-Open a terminal in the folder containing `taskforge.html` and run:
+### iOS (Safari)
 
-```
-python3 -m http.server 8000
-```
+1. Visit the link in Safari.
+2. Tap the **Share** button → **"Add to Home Screen."**
 
-Then navigate to `http://localhost:8000/taskforge.html` in your browser.
+### Desktop (Chrome / Edge)
 
-- **Chrome/Edge (desktop):** Click the install icon (⊕) in the address bar, or go to the three-dot menu → "Install app."
-- **Chrome (Android):** Three-dot menu → "Add to Home screen" or "Install app."
-- **Safari (iOS):** Tap the Share button → "Add to Home Screen."
+1. Visit the link.
+2. Click the **install icon (⊕)** in the address bar, or go to the three-dot menu → **"Install app."**
 
-Once installed, the app opens in its own window with the TaskForge icon and no browser chrome.
+### Standalone HTML — Desktop Shortcut
 
-### Method 2: Chrome Desktop Shortcut (works with file:// URLs)
+If you're using the standalone file and want a standalone window:
 
-If you don't want to run a server:
-
-1. Open `taskforge.html` directly in Chrome.
-2. Three-dot menu → "More tools" → "Create shortcut."
-3. Check **"Open as window."**
-4. Click **Create.**
-
-This gives you a standalone window with the TF icon on your taskbar/dock.
-
-### Method 3: Just Use It in a Browser Tab
-
-No installation needed. Bookmark the file and open it when you need it.
+1. Open `taskforge.html` in Chrome.
+2. Three-dot menu → **"More tools"** → **"Create shortcut."**
+3. Check **"Open as window"** → click **Create.**
 
 ---
 
@@ -98,15 +123,15 @@ No installation needed. Bookmark the file and open it when you need it.
 
 The interface has four main zones:
 
-**Header bar** (top, sticky): Shows the app name, and three buttons on the right — Stats (📊), Settings (⚙️), and Save (💾). The save button shows a red dot when you have unsaved changes.
+**Header bar** (top, sticky): App name and three buttons — Stats (📊), Settings (⚙️), and Save/Export (💾). On the hosted version, the 💾 button downloads a backup file. On the standalone version, it's your primary save mechanism. A red dot appears on it when you have unsaved changes.
 
-**XP section** (below header, optional): Displays your current level, XP progress bar, and streak counter. This section is hidden if you disable XP in settings.
+**XP section** (below header, optional): Current level, XP progress bar, and streak counter. Hidden if you disable XP in settings.
 
-**Filter bar** (below XP): Horizontal scrollable row of filter buttons — All, Active, Completed, and any tags that have tasks assigned to them. Each button shows a count badge.
+**Filter bar** (below XP): Scrollable row of filter buttons — All, Active, Completed, plus any tags that have tasks assigned. Each shows a count badge.
 
-**Task list** (main area): Your tasks, grouped into Active and Completed sections when viewing "All." Each task shows its name, optional notes, subtasks, tag, XP value, due date, and action buttons on hover.
+**Task list** (main area): Tasks grouped into Active and Completed sections. Each task shows its name, optional notes, subtasks, tag, XP value, due date, and action buttons on hover.
 
-**Add bar** (bottom, fixed): The input field for adding new tasks, with an expand button (⚡) for quick-add options.
+**Add bar** (bottom, fixed): Input field for adding tasks, with an ⚡ button to expand quick-add options (priority, tag, XP, due date).
 
 ---
 
@@ -114,21 +139,21 @@ The interface has four main zones:
 
 ### Quick Add
 
-1. Type a task name in the input bar at the bottom.
+1. Type a task name in the bottom input bar.
 2. Press **Enter** or click **Add**.
 
 The task is created with default settings: no priority, no tag, default XP value (configurable in settings), no due date.
 
 ### Adding with Options
 
-1. Click the **⚡ button** to the left of the input field to expand the quick-add options panel.
-2. The panel shows four controls:
-   - **Priority:** Click to cycle through None → 🟢 Low → 🟡 Medium → 🔴 High → None.
-   - **Tag:** Click to cycle through None → your first tag → second tag → ... → None.
-   - **XP:** A number field. Leave blank to use the default XP value from settings.
-   - **Due date:** A date picker.
-3. Set your options, type the task name, and press Enter or Add.
-4. The options reset after each task is added.
+1. Click the **⚡ button** to expand the quick-add panel.
+2. Set any combination of:
+   - **Priority:** Cycles through None → 🟢 Low → 🟡 Medium → 🔴 High → None.
+   - **Tag:** Cycles through None → your configured tags → None.
+   - **XP:** Number field. Leave blank for the default XP value.
+   - **Due date:** Date picker.
+3. Type the task name and press Enter or Add.
+4. Options reset after each task is added.
 
 ---
 
@@ -136,281 +161,256 @@ The task is created with default settings: no priority, no tag, default XP value
 
 ### Completing a Task
 
-Click the **checkbox** (rounded square) on the left side of any task. The task moves to the Completed section, gets a strikethrough style, and fades slightly. If XP is enabled, you earn the task's XP value and a confetti animation plays.
+Click the **checkbox** on the left of any task. It moves to the Completed section with a strikethrough. If XP is enabled, you earn the task's XP and a confetti animation plays.
 
-Click the checkbox again to **uncomplete** a task. The XP is subtracted back.
+Click again to **uncomplete**. XP is subtracted back.
 
 ### Editing a Task
 
-Click the **✏️ pencil button** that appears when you hover over a task (always visible on mobile). This opens the edit modal where you can change:
+Click the **✏️ button** (visible on hover; always visible on mobile). The edit modal lets you change:
 
-- **Name:** The task title.
-- **Notes:** A text area for longer descriptions or context.
-- **Priority:** None, Low, Medium, or High.
-- **Tag:** Select from your configured tags, or None.
-- **XP:** The XP value awarded on completion.
-- **Due date:** A calendar date picker.
-- **Subtasks:** Add, edit, or remove checklist items within the task (see Subtasks section).
+- **Name** — the task title.
+- **Notes** — longer descriptions or context.
+- **Priority** — None, Low, Medium, or High.
+- **Tag** — select from your configured tags, or None.
+- **XP** — the XP awarded on completion.
+- **Due date** — calendar date picker.
+- **Subtasks** — add, edit, or remove checklist items (see below).
 
-Click **Save** to apply changes, or **Cancel** / click the backdrop / press Escape to discard.
+Click **Save** to apply, or **Cancel** / click the backdrop / press Escape to discard.
 
 ### Deleting a Task
 
-Click the **🗑️ trash button** that appears on hover. If "Confirm Delete" is enabled in settings (it is by default), you'll get a confirmation dialog before the task is removed.
+Click the **🗑️ button** on hover. A confirmation dialog appears if "Confirm Delete" is enabled in settings (on by default).
 
-Deleted tasks are gone permanently — there is no undo. If you need a safety net, use Export JSON before bulk deletions.
+Deleted tasks are gone permanently. Use Export JSON as a backup before bulk deletions.
 
 ---
 
 ## Subtasks
 
-Any task can have a checklist of subtasks. These are smaller steps within a task.
+Any task can have a checklist of subtasks — smaller steps within a larger task.
 
 ### Adding Subtasks
 
-1. Open the edit modal for a task (✏️ button).
-2. Scroll to the **Subtasks** section at the bottom.
-3. Type a subtask name in the "Add subtask..." input.
-4. Press **Enter** or click the **+** button.
-5. Repeat for more subtasks.
-6. Click **Save** to close the modal.
+1. Open the edit modal (✏️).
+2. Scroll to the **Subtasks** section.
+3. Type a name in "Add subtask..." and press **Enter** or click **+**.
+4. Repeat as needed. Click **Save**.
 
 ### Completing Subtasks
 
-Click on a subtask in the task list to toggle it done/undone. Completed subtasks get a strikethrough. Subtask completion is independent of the parent task's completion.
+Click a subtask in the task list to toggle it. Completed subtasks get a strikethrough. Subtask completion is independent of the parent task.
 
-### Editing Subtasks
+### Editing and Removing Subtasks
 
-Open the edit modal — each subtask has an editable text field and a **×** button to remove it.
+In the edit modal, each subtask has an editable text field and a **×** button to remove it.
 
 ### Disabling Subtasks
 
-If you don't need subtasks, go to Settings → Features → toggle **Subtasks** off. Existing subtask data is preserved but hidden.
+Settings → Features → toggle **Subtasks** off. Existing subtask data is preserved but hidden.
 
 ---
 
 ## Filtering and Sorting
 
-### Filter Buttons
+### Filters
 
-The filter bar below the XP section shows these built-in filters:
+The filter bar shows:
 
-- **All:** Shows every task, grouped into Active and Completed sections.
-- **Active:** Only incomplete tasks.
-- **Completed:** Only completed tasks.
+- **All** — every task, grouped into Active and Completed.
+- **Active** — only incomplete tasks.
+- **Completed** — only completed tasks.
+- **Tag filters** — one button per tag that has at least one task. Only appears when relevant.
 
-Additionally, any **tag** that has at least one task assigned to it appears as a filter button. Clicking a tag filter shows only tasks with that tag.
-
-Each button displays a **count badge** showing how many tasks match.
+Each button shows a **count badge**.
 
 ### Sort Order
 
-Tasks are automatically sorted within their group:
+Tasks are automatically sorted:
 
-1. **Incomplete tasks first**, then completed tasks.
-2. Within incomplete tasks: **High priority → Medium → Low → No priority.**
+1. Incomplete first, then completed.
+2. Within incomplete: **High → Medium → Low → No priority.**
 3. Within the same priority: **newest first** (by creation date).
 
-You can override this order manually using drag-and-drop.
+Override with drag-and-drop (see [Drag-and-Drop Reorder](#drag-and-drop-reorder)).
 
 ---
 
 ## XP and Leveling System
 
-TaskForge includes an optional gamification layer. When you complete a task, you earn its XP value. XP accumulates toward levels.
+An optional gamification layer. Complete tasks to earn XP and level up.
 
-### How Leveling Works
+### Leveling Formula
 
-- **Level 1** requires 100 XP.
-- **Level 2** requires 200 XP (so 300 total to reach Level 3).
-- **Level N** requires N × 100 XP.
-- The formula is progressive: higher levels take more effort.
+- Level 1 requires 100 XP.
+- Level 2 requires 200 XP (300 total to reach Level 3).
+- Level N requires N × 100 XP.
 
-The XP bar in the header shows your progress toward the next level.
+Higher levels take progressively more effort.
 
 ### Default XP
 
-Every new task gets a default XP value, which is configurable in Settings → Default XP Per Task. You can override this per-task when adding (via the quick-add XP field) or editing.
+Every new task gets a default XP value (configurable in Settings → Default XP Per Task). Override per-task in the quick-add panel or edit modal.
 
 ### Disabling XP
 
-Go to Settings → Features → toggle **XP System** off. The XP bar, level display, and XP badges on tasks all disappear. Your XP data is preserved behind the scenes — toggle it back on any time and everything is still there.
+Settings → Features → toggle **XP System** off. The XP bar, level display, and XP badges all disappear. Data is preserved — toggle it back on anytime.
 
 ---
 
 ## Streak Tracking
 
-TaskForge tracks how many consecutive days you've completed at least one task.
+Tracks consecutive days you've completed at least one task.
 
-### How Streaks Work
+- Complete a task today after completing one yesterday → streak increments.
+- First completion after a gap → streak resets to 1.
+- Skip a day entirely → streak resets to 0.
+- **Best streak** (all-time record) is tracked separately.
 
-- Complete at least one task today: your streak increments (if yesterday was also a completion day) or resets to 1 (if it wasn't).
-- If you skip a day entirely (no completions yesterday or today), the streak resets to 0.
-- Your **best streak** (all-time record) is tracked separately.
+Displayed below the XP bar as "🔥 Streak: Xd" and "🏆 Best: Xd."
 
-Streak counters appear below the XP bar as "🔥 Streak: Xd" and "🏆 Best: Xd".
-
-### Disabling Streaks
-
-Settings → Features → toggle **Streak Tracking** off. The streak display disappears. Streak data is still tracked internally.
+Disable in Settings → Features → **Streak Tracking**. Data still tracked internally.
 
 ---
 
 ## Stats Dashboard
 
-Click the **📊 button** in the header to open the stats modal. It shows:
+Click **📊** in the header. Shows:
 
-- **Level:** Your current level.
-- **Total XP:** Lifetime XP earned.
-- **Current Streak:** Consecutive days with completions.
-- **Best Streak:** All-time record streak.
-- **Done Today:** Tasks completed today.
-- **This Week:** Tasks completed in the last 7 days.
-- **Active:** Currently incomplete tasks.
-- **All-Time Done:** Total tasks ever completed.
-- **Tag Breakdown:** A list of your tags and how many tasks use each one.
+- **Level** and **Total XP** — lifetime progress.
+- **Current Streak** and **Best Streak** — daily consistency.
+- **Done Today** and **This Week** — recent activity.
+- **Active** — currently incomplete tasks.
+- **All-Time Done** — total tasks ever completed.
+- **Tag Breakdown** — task count per tag.
 
 ---
 
 ## Settings and Customization
 
-Click the **⚙️ button** in the header to open settings. Everything here is saved when you save the file.
+Click **⚙️** in the header.
 
 ### App Name
 
-Change "TaskForge" to anything you want. The header, browser tab title, and the downloaded filename all update. This lets you create purpose-specific instances: "Study Tracker," "Sprint Board," "Habit Log," etc.
+Change "TaskForge" to anything. The header, browser tab title, and download filename all update. Create purpose-specific instances: "Study Tracker," "Sprint Board," "Habit Log," etc.
 
 ### Feature Toggles
 
-Each toggle enables or disables a feature:
+| Toggle | Controls |
+|--------|----------|
+| **XP System** | Level/XP bar and XP badges on tasks |
+| **Streak Tracking** | Streak counter below XP bar |
+| **Priority Indicators** | Colored left borders (red/yellow/green) |
+| **Subtasks** | Subtask checklists inside tasks |
+| **Confirm Delete** | Confirmation dialog before deleting |
 
-| Toggle | What it controls |
-|--------|-----------------|
-| **XP System** | The level/XP bar in the header and XP badges on tasks. |
-| **Streak Tracking** | The streak counter below the XP bar. |
-| **Priority Indicators** | Colored left borders on tasks (red/yellow/green). |
-| **Subtasks** | Subtask checklists inside tasks. |
-| **Confirm Delete** | Whether deleting a task shows a confirmation dialog. |
-
-All toggles default to **on**. Turning a feature off hides its UI but preserves the underlying data.
+All default to **on**. Toggling off hides UI but preserves data.
 
 ### Default XP Per Task
 
-A number field controlling the XP value assigned to new tasks when you don't specify one. Default is 10.
+Number field for the XP value assigned to new tasks when not specified. Default: 10.
 
 ---
 
 ## Themes
 
-TaskForge ships with five color themes. Switch between them in Settings → Theme by clicking a swatch.
+Five color themes, switchable in Settings → Theme.
 
 | Theme | Style |
 |-------|-------|
-| **Ember** (default) | Dark background, orange/amber accents. |
-| **Ocean** | Deep navy background, cyan/teal accents. |
-| **Forest** | Dark green background, green/sage accents. |
-| **Midnight** | Deep indigo background, purple/lavender accents. |
-| **Paper** | Light cream background, warm brown accents. Light mode. |
+| **Ember** (default) | Dark background, orange/amber accents |
+| **Ocean** | Deep navy, cyan/teal accents |
+| **Forest** | Dark green, sage/green accents |
+| **Midnight** | Deep indigo, purple/lavender accents |
+| **Paper** | Light cream, warm brown accents (light mode) |
 
-The theme affects all UI elements: backgrounds, borders, text, accent colors, XP bar gradient, tag colors, and the browser theme-color meta tag.
+Affects all UI: backgrounds, borders, text, accents, XP bar gradient, tag colors, browser theme-color.
 
 ---
 
 ## Tags
 
-Tags are customizable labels you attach to tasks for categorization and filtering.
+Customizable labels for categorization and filtering.
 
-### Default Tags
+### Defaults
 
-TaskForge starts with four tags: **Work**, **Personal**, **Health**, **Learning**. These are fully editable.
+Four starting tags: **Work**, **Personal**, **Health**, **Learning**. Fully editable.
 
 ### Managing Tags
 
 In Settings → Tags:
 
-- **Add a tag:** Type a name (max 20 characters) in the input and press Enter or click Add.
-- **Remove a tag:** Click the **✕** on any tag chip. Removing a tag from settings does not remove it from tasks that already use it.
+- **Add:** Type a name (max 20 characters), press Enter or click Add.
+- **Remove:** Click **✕** on any tag chip. Removing a tag from settings doesn't remove it from tasks already using it.
 
 ### Using Tags
 
-- **When adding a task:** Click the Tag button in the quick-add panel to cycle through your tags.
-- **When editing a task:** Select a tag from the dropdown in the edit modal.
-- **Filtering by tag:** Tags with assigned tasks appear as filter buttons in the filter bar.
+- **Quick add:** Click the Tag button in the quick-add panel to cycle through tags.
+- **Edit modal:** Select from the dropdown.
+- **Filtering:** Tags with assigned tasks appear as filter buttons.
 
-Tags are color-coded automatically using four rotating colors: indigo, teal, red, and purple.
+Tags are auto-colored in a rotating palette: indigo, teal, red, purple.
 
 ---
 
-## Saving Your Data
+## How Your Data Is Saved
 
-TaskForge has two persistence modes depending on how you run it.
+### Hosted Version (GitHub Pages)
 
-### Hosted Version (GitHub Pages / localhost)
+Data **autosaves to localStorage** on every change. Close the tab, reopen it days later — everything is there. No manual action needed.
 
-When served over HTTP, TaskForge **autosaves to localStorage** on every change. You don't need to do anything — close the tab, reopen it later, and your tasks are there. The 💾 button in this mode downloads a **backup file** (an HTML snapshot with your data embedded), which is useful for transferring data to another device or keeping an offline copy.
+The **💾 button** (or `Ctrl+S`) downloads a backup file — an HTML snapshot with your data embedded. Use this to transfer data to another device, keep an offline archive, or migrate to the standalone version.
 
-### Standalone HTML Version (file:// URL)
+### Standalone HTML Version
 
-When opened directly as a file, localStorage may or may not persist depending on the browser. In this mode, the self-modifying save mechanism is the primary persistence method.
-
-### How the Self-Modifying Save Works
-
-The HTML file contains a single JavaScript line that looks like this:
+The file uses a **self-modifying save** mechanism. The HTML source contains a line:
 
 ```javascript
 const SAVED_DATA = {"tasks":[],"settings":{...}};
 ```
 
-When you click 💾 or press `Ctrl+S` / `Cmd+S`:
+When you save:
 
-1. TaskForge reads its own HTML source (`document.documentElement.outerHTML`).
-2. It finds the `SAVED_DATA` line using a regex.
-3. It replaces that line with your current tasks and settings serialized as JSON.
-4. It creates a Blob from the updated HTML and triggers a file download.
+1. TaskForge reads its own HTML source.
+2. Finds the `SAVED_DATA` line with a regex.
+3. Replaces it with your current tasks and settings serialized as JSON.
+4. Downloads the updated HTML as a new file.
 
-The downloaded file is a complete, self-contained copy of TaskForge with your data embedded. Open it in any browser and your tasks are already loaded.
+The result is a byte-for-byte identical app with only the data line changed. Open the new file tomorrow — everything is loaded.
 
-### Save Indicator
+**There is no autosave in standalone mode.** If you close the tab without saving, unsaved changes are lost. The red dot on 💾 reminds you when changes are pending.
 
-The 💾 button in the header shows a **red dot** whenever you have unsaved changes. This appears after any action that modifies data: adding, editing, completing, deleting tasks, or changing settings.
+### Recommended Workflow (Standalone)
 
-After a successful save, the red dot disappears and the button briefly flashes green.
-
-### What "Unsaved Changes" Means
-
-Since there is no autosave, changes only exist in your browser's memory until you save. If you close the tab without saving, those changes are lost. The red dot on the save button is your reminder.
-
-### Recommended Workflow
-
-1. Open the most recent saved copy of your file.
-2. Work with your tasks throughout the day.
-3. Save (💾 or `Ctrl+S`) before closing. A new file downloads.
-4. Replace the old file with the new one (or keep both — the new file has all the data).
-5. Next time, open the new file.
+1. Open the most recently saved copy.
+2. Work with tasks.
+3. Save (`💾` or `Ctrl+S`) before closing.
+4. Replace the old file with the new one.
 
 ### Filename
 
-The downloaded file is named after your app name (lowercased, spaces replaced with underscores) with `.html` extension. For example, if you rename the app to "Study Tracker," the download is `study_tracker.html`.
+Downloads are named after your app name (lowercased, spaces → underscores) with `.html`. E.g., "Study Tracker" → `study_tracker.html`.
 
 ---
 
 ## Data Import and Export
 
+Available in Settings → Data. Works identically in both versions.
+
 ### Export JSON
 
-Settings → Data → **Export JSON** downloads a `.json` file containing your complete task list and all settings. Use this for backups or transferring data between TaskForge instances.
-
-The JSON file is named `{appname}_backup.json`.
+Downloads a `.json` file with your complete task list and settings. Use for backups or transferring data between devices/versions.
 
 ### Import JSON
 
-Settings → Data → **Import JSON** opens a file picker. Select a previously exported `.json` file. It will load the tasks and settings from the file, merging settings with your current ones. A confirmation alert appears on success.
+Opens a file picker. Select a previously exported `.json` file. Tasks and settings are loaded from it. A confirmation alert appears on success.
 
-> **Note:** Importing overwrites your current tasks with the imported ones. Export first if you want to keep your current data.
+> **Note:** Importing overwrites current tasks. Export first if you want to keep existing data.
 
 ### Clear All
 
-Settings → Data → **Clear All** deletes every task and resets all stats (XP, streaks, completion counts) to zero. A confirmation dialog appears first. Your settings (theme, tags, app name, toggles) are preserved.
+Deletes every task and resets all stats (XP, streaks, completion counts) to zero. Settings (theme, tags, app name, toggles) are preserved. Confirmation dialog appears first.
 
 ---
 
@@ -418,51 +418,65 @@ Settings → Data → **Clear All** deletes every task and resets all stats (XP,
 
 | Shortcut | Action |
 |----------|--------|
-| `Ctrl+S` / `Cmd+S` | Save file (prevents browser's default save dialog) |
+| `Ctrl+S` / `Cmd+S` | Save/download file (prevents browser's save dialog) |
 | `Escape` | Close any open modal |
-| `/` | Focus the add-task input (only when no modal is open and no input is focused) |
+| `/` | Focus the add-task input (when no modal is open and no input is focused) |
 
 ---
 
 ## Drag-and-Drop Reorder
 
-You can reorder tasks by dragging them. Click and hold a task, drag it to a new position, and drop it. The new order is preserved when you save.
+Click and hold a task, drag it to a new position, and drop. The new order is preserved when you save.
 
-> **Note on mobile:** Drag-and-drop uses the HTML5 drag API, which works on desktop browsers. On mobile, task ordering is determined by the automatic sort (priority, then creation date).
+> **Note:** Drag-and-drop uses the HTML5 drag API, which works on desktop browsers. On mobile, task ordering follows the automatic sort (priority, then creation date).
 
 ---
 
 ## Use Cases
 
-TaskForge is a blank canvas. Here are some ways to configure it:
+TaskForge is a blank canvas. Some ideas:
 
-**Daily to-do list:** Use the default setup. Add tasks each morning, complete them during the day, save before bed.
+**Daily to-do list** — Default setup. Add tasks each morning, check them off, save before bed.
 
-**Habit tracker:** Create tags like "Morning Routine," "Exercise," "Reading." Add recurring habits as tasks. Use XP and streaks for motivation. Clear completed tasks weekly.
+**Habit tracker** — Tags like "Morning Routine," "Exercise," "Reading." XP and streaks for motivation. Clear completed weekly.
 
-**Sprint board:** Rename the app to your sprint name. Use tags for "To Do," "In Progress," "Review." Use priorities for urgency. Disable XP if you don't need gamification.
+**Sprint board** — Rename the app to your sprint. Tags for "To Do," "In Progress," "Review." Priorities for urgency. Disable XP.
 
-**Study planner:** Create tags for each subject. Add subtasks for individual topics within a study session. Use XP to track study effort.
+**Study planner** — Tags per subject. Subtasks for topics within a session. XP to track effort.
 
-**Project tracker:** One TaskForge file per project. Use subtasks for milestones. Notes field for context. Due dates for deadlines.
+**Project tracker** — One file per project (standalone) or one browser per project (hosted). Subtasks for milestones. Notes for context. Due dates for deadlines.
 
-**Grocery/shopping list:** Disable XP, streaks, and priorities. Just use the add/complete/delete flow. Simple and fast.
+**Grocery/shopping list** — Disable XP, streaks, priorities. Just add/complete/delete.
 
 ---
 
-## Deploying to GitHub Pages
+## Privacy and Data Isolation
 
-This is the recommended way to host TaskForge so it's installable as a PWA on any device.
+**Your data never leaves your device.** There is no server, database, analytics, or tracking of any kind.
 
-### Step-by-step
+**Hosted version:** Each visitor's data lives in their own browser's localStorage, completely isolated. Your tasks are invisible to everyone else — even people visiting the exact same URL. Different browser, different device, different person = completely separate data. The GitHub Pages server only serves static files; once loaded, the app makes zero network requests.
 
-1. Create a new GitHub repository (e.g., `taskforge`).
-2. Upload all files from this project, preserving the directory structure:
+**Standalone version:** Data is inside the HTML file on your disk. It never touches the network.
+
+**The only way data moves** is if you explicitly export it (JSON or file download) and share it yourself.
+
+> **Note:** If two people share the same browser profile on the same device, they share localStorage. In practice this is rare — different people use different devices or browser profiles.
+
+---
+
+<a name="self-hosting"></a>
+
+## Self-Hosting / Deploying Your Own Instance
+
+Want your own URL? Fork this repo and deploy to GitHub Pages:
+
+1. Fork or create a new repository.
+2. Ensure the file structure is:
    ```
-   taskforge/
    ├── index.html
    ├── manifest.json
    ├── sw.js
+   ├── taskforge.html    ← standalone version
    ├── README.md
    └── icons/
        ├── icon-192.png
@@ -471,20 +485,10 @@ This is the recommended way to host TaskForge so it's installable as a PWA on an
        ├── icon-maskable-512.png
        └── favicon.png
    ```
-3. Go to the repository's **Settings → Pages**.
-4. Under "Source," select **Deploy from a branch**.
-5. Choose **main** branch, root (`/`) folder, and click **Save**.
-6. Wait 1-2 minutes. Your app is live at `https://<username>.github.io/taskforge/`.
+3. Go to **Settings → Pages → Deploy from a branch → main / root (/).**
+4. Your instance is live at `https://<username>.github.io/<repo>/` in 1-2 minutes.
 
-### Installing from GitHub Pages
-
-Once the page is live:
-
-- **Android Chrome:** Visit the URL → three-dot menu → "Install app" or "Add to Home screen."
-- **iOS Safari:** Visit the URL → Share button → "Add to Home Screen."
-- **Desktop Chrome/Edge:** Visit the URL → click the install icon (⊕) in the address bar.
-
-The installed app works fully offline thanks to the service worker.
+Works with any static hosting: Netlify, Cloudflare Pages, Vercel, or even a local server (`python3 -m http.server 8000`).
 
 ---
 
@@ -492,61 +496,64 @@ The installed app works fully offline thanks to the service worker.
 
 ### File Size
 
-The HTML file is approximately 60 KB with no tasks. Size grows linearly with the number of tasks (each task adds roughly 200-500 bytes depending on content).
+~60 KB with no tasks. Each task adds roughly 200-500 bytes. 1,000 tasks keeps the file under 500 KB.
 
 ### Browser Compatibility
 
-TaskForge uses standard HTML5, CSS3, and ES6 JavaScript. It works on all modern browsers: Chrome, Firefox, Safari, Edge (versions released after 2020). It does not work on Internet Explorer.
+Standard HTML5, CSS3, ES6. Works on Chrome, Firefox, Safari, Edge (2020+). Does not work on Internet Explorer.
 
 ### Zero Dependencies
 
-There are no external scripts, stylesheets, fonts, or APIs loaded. Everything — CSS, JavaScript, icons, manifest — is inlined or base64-encoded in the single HTML file. The file works with no network connection.
+No external scripts, stylesheets, fonts, or APIs. The standalone file is entirely self-contained — CSS, JS, icons, and manifest are all inlined or base64-encoded. The hosted version uses separate files for the manifest and service worker (required for PWA install prompts) but still loads zero third-party resources.
 
 ### PWA Support
 
-The file includes a web app manifest (base64-encoded as a data URI) and registers a service worker (also inlined as a blob URL). This enables the "Add to Home Screen" / "Install App" functionality when served over HTTP/localhost. The service worker provides basic caching for offline use.
+The hosted version has a proper `manifest.json` and `sw.js` (service worker) enabling native install prompts and offline caching. The standalone file has inlined equivalents that work when served over HTTP.
 
 ### Data Storage
 
-There is no localStorage, IndexedDB, or cookie usage. All state lives in JavaScript memory during the session and is persisted only when you explicitly save (which produces a new HTML file). This is intentional — it means there are zero privacy concerns, zero storage permission issues, and the file is truly portable.
+**Hosted:** localStorage (autosave on every change). **Standalone:** No browser storage at all — data lives in the file itself via the self-modifying save mechanism. Both versions support JSON export/import for cross-version data transfer.
 
-### The Save Mechanism in Detail
+### The Self-Modifying Save Mechanism
 
-The `SAVED_DATA` line in the source code is both valid JavaScript (it initializes the app state on load) and a serialization target (the save function regex-replaces it). The regex is:
+The standalone file contains a JavaScript line that is both executable code and a serialization target:
 
+```javascript
+const SAVED_DATA = {"tasks":[],"settings":{...}};
 ```
-/const SAVED_DATA = \{.*?\};/
-```
 
-This matches the single line, replaces it with the current state, and the rest of the HTML/CSS/JS remains untouched. The result is a byte-for-byte identical application with only the data line changed.
+On save, the app reads its own HTML via `document.documentElement.outerHTML`, regex-replaces that line with the current state, and triggers a Blob download. The result is a functionally identical HTML file with only the data line changed.
 
 ---
 
 ## Troubleshooting
 
-**"I saved but my data is gone."**
-You're probably opening the original file instead of the newly saved one. Check your downloads folder for the most recent copy. The original file always starts with zero tasks.
+**"I opened the standalone file but my tasks are gone."**
+You're opening the original file, not the saved copy. Check your downloads folder for the most recent version. The original always starts empty.
 
 **"The install/PWA option doesn't appear."**
-PWA install prompts only work over HTTP, not `file://` URLs. Run `python3 -m http.server 8000` in the file's directory and open via `localhost:8000`. Alternatively, use Chrome's "Create shortcut" → "Open as window" method.
+PWA install only works over HTTPS or localhost. Use the [hosted version](https://thepurplingpoet.github.io/taskforge/) or run `python3 -m http.server 8000` locally. For the standalone file, use Chrome's "Create shortcut → Open as window" instead.
 
-**"Ctrl+S opens the browser's save dialog."**
-TaskForge intercepts `Ctrl+S` and triggers its own save. If the browser dialog still appears, it may be because the page hasn't fully loaded yet or focus is outside the page. Click anywhere inside the app and try again.
+**"I cleared my browser data and lost my tasks (hosted version)."**
+The hosted version stores data in localStorage, which is wiped when you clear browser data. Use the 💾 button periodically to download backup files. The standalone version is immune to this since data lives in the file.
 
-**"My tasks are out of order after saving."**
-Tasks are auto-sorted by completion status, then priority, then creation date. If you used drag-and-drop to reorder, the custom order is preserved only for tasks with the same priority/completion state.
+**"Ctrl+S opens the browser's save dialog instead."**
+Click anywhere inside the app first to ensure it has focus, then try again. TaskForge intercepts `Ctrl+S` and triggers its own save.
+
+**"My tasks are out of order."**
+Tasks are auto-sorted by: completion status → priority → creation date. Drag-and-drop custom ordering is preserved within the same priority/completion group.
 
 **"I accidentally deleted a task."**
-There is no undo. Enable "Confirm Delete" in settings to prevent accidental deletions. For important data, use Export JSON as a backup before making changes.
+There is no undo. Enable "Confirm Delete" in settings. For important data, export JSON as a backup before making changes.
 
-**"The file is getting large."**
-Each task adds a few hundred bytes. Even with 1,000 tasks, the file should be under 500 KB. If you want to slim it down, delete completed tasks you no longer need or export/import to start fresh.
+**"Tags I removed from settings still show on tasks."**
+Removing a tag from settings removes it from the picker, not from tasks already using it. Edit those tasks individually to change the tag.
 
-**"Tags I deleted still show on old tasks."**
-Removing a tag from settings only removes it from the tag picker. Tasks that already had that tag still display it. Edit those tasks individually to change or remove the tag.
+**"Can I use both versions and sync data between them?"**
+Yes. Use **Export JSON** from one version and **Import JSON** into the other. The JSON format is identical. The 💾 button on the hosted version also produces a standalone HTML file you can open directly.
 
 ---
 
 ## License
 
-TaskForge is a single self-contained HTML file. You are free to use, modify, distribute, and share it however you like. There is no tracking, telemetry, or analytics of any kind.
+TaskForge is free to use, modify, and distribute. There is no tracking, telemetry, or analytics of any kind.
